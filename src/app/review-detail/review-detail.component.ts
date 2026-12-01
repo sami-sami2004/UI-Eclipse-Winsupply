@@ -30,7 +30,9 @@ interface Review {
 
 interface Book {
   title: string;
+  author: string;
   genreId: number;
+  pageCount: number;
 }
 
 interface Genre {
@@ -55,7 +57,9 @@ export class ReviewDetailComponent {
 
   review = signal<Review | null>(null);
   bookTitle = signal<string>('Loading book...');
+  bookAuthor = signal<string>('Loading author...');
   bookGenre = signal<string>('Loading genre...');
+  bookPageCount = signal<number | null>(null);
   isLoading = signal(false);
   error = signal<string | null>(null);
 
@@ -98,7 +102,9 @@ export class ReviewDetailComponent {
     this.error.set(null);
     this.review.set(null);
     this.bookTitle.set('Loading book...');
+    this.bookAuthor.set('Loading author...');
     this.bookGenre.set('Loading genre...');
+    this.bookPageCount.set(null);
 
     try {
       const review = await firstValueFrom(
@@ -149,12 +155,16 @@ export class ReviewDetailComponent {
       if (seq === this.requestSeq) {
         this.bookTitle.set(book.data.title);
         this.bookGenre.set(genre.data.genreName);
+        this.bookAuthor.set(book.data.author || 'Unknown author');
+        this.bookPageCount.set(book.data.pageCount);
       }
 
     } catch {
       if (seq === this.requestSeq) {
         this.bookTitle.set(`Book #${bookId}`);
         this.bookGenre.set('Unknown genre');
+        this.bookAuthor.set('Unknown author');
+        this.bookPageCount.set(null);
       }
     }
   }

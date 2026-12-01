@@ -1,114 +1,142 @@
-# Homework 3 - Component Plan
+# Component Plan
 
-## Team Task Distribution
+## 1. Component Hierarchy
 
-| Team Member              | Components           | Responsibilities                |
-|--------------------------|----------------------|---------------------------------|
-| Member A - Prince Petal  | DashboardComponent   | Dashboard and statistics        |
-| Member B - Tylar Gossett | ReviewComponent      | Review management and display   |
-| Member C - Sami Mohammad | CommentComponent     | Comment management and display  |
+Our book review application will have three main features: Dashboard, Reviews, and Comments.
 
-## Component Hierarchy
-
-```
-src/
-└── app/
-    ├── app.routes.ts
-    ├── dashboard/
-    │   └── DashboardComponent (Main Page)
-    │       └── MetricCardComponent (Child Component - Planned)
-    ├── review-list/
-    │   └── ReviewListComponent (Main Page)
-    │       └── ReviewCardComponent (Child Component - Planned)
-    ├── review-detail/
-    │   └── ReviewDetailComponent (Main Page - Planned)
-    └── comments/
-        └── CommentComponent (Main Page - Planned)
-            └── CommentCardComponent (Child Component - Planned)
-```
-
-## Review Component Tree 
-
-```
-src/
-└── app/
-    ├── app.routes.ts
-    ├── review-list/
-    │   ├── review-list.component.html
-    │   ├── review-list.component.scss
-    │   └── review-list.component.ts
-    ├── review-detail/
-    │   └── (Planned)
-    ├── shared/
-    │   └── components/
-    │       └── review-card/
-    │           ├── review-card.ts (Planned)
-    │           ├── review-card.html (Planned)
-    │           └── review-card.scss (Planned)
-    └── services/
-        ├── api.service.ts
-        ├── lookup.service.ts
-        └── review-list.service.ts
+```text
+AppComponent
+│
+├── HeaderComponent
+│
+├── DashboardComponent
+│   ├── GenreFilterComponent
+│   ├── BookListComponent
+│   │   └── BookCardComponent
+│   └── RandomReviewsComponent
+│       └── ReviewCardComponent
+│
+├── ReviewListComponent
+│   ├── ReviewSortComponent
+│   └── ReviewCardComponent
+│
+├── ReviewDetailsComponent
+│
+├── ReviewFormComponent
+│
+└── CommentThread
+    ├── CommentCard
+    └── CommentForm
 ```
 
-> [!NOTE]
-> I already created this in homework 2 and just used the `tree` cmd to get what's above
+## 2. Component Responsibilities
 
- ## Data Interfaces - Review
+| Component | Responsibility |
+|---|---|
+| DashboardComponent | Displays books and random reviews. |
+| GenreFilterComponent | Filters books by genre. |
+| BookListComponent | Displays the filtered books. |
+| BookCardComponent | Displays information about one book. |
+| RandomReviewsComponent | Displays random reviews on the dashboard. |
+| ReviewListComponent | Displays available reviews. |
+| ReviewSortComponent | Sorts reviews by newest or oldest. |
+| ReviewCardComponent | Displays a short review. |
+| ReviewDetailsComponent | Displays full review and book information. |
+| ReviewFormComponent | Creates a new review. |
+| CommentThread | Displays comments for a review. |
+| CommentCard | Displays one comment. |
+| CommentForm | Allows users to add a comment. |
+| HeaderComponent | Displays navigation links. |
+| RatingComponent | Displays a book rating. |
 
-| Component             | Input                             | Output                       |
-|-----------------------|-----------------------------------|------------------------------|
-| ReviewListComponent   | `Review[]` from ReviewListService | Displays review list         |
-| ReviewDetailComponent | Review ID and `Review` data       | Displays review details      |
-| ReviewCardComponent   | `Review` object                   | Emits review selection event |
+## 3. Team Responsibilities
 
-## Application Routes
+Our team has three members. Each member will work on one main feature.
 
+| Team Member | Main Feature | Work |
+|---|---|---|
+| Prince Patel | Dashboard | Dashboard, genre filter, book list, and random reviews. |
+| Tyler Gossett| Reviews | Review list, sorting, review details, and review form. |
+| Sami Mohammad | Comments | Comment thread, comment card, and comment form. |
+
+## 4. Routes
+
+The following Angular routes will be used:
+
+| Component | Route |
+|---|---|
+| DashboardComponent | `/dashboard` |
+| ReviewListComponent | `/reviews` |
+| ReviewFormComponent | `/reviews/create` |
+| ReviewDetailsComponent | `/reviews/:id` |
+| CommentThread | `/reviews/:reviewId/comments` |
+
+Comments will have their own route and will be connected to a particular review using its ID.
+
+## 5. Expected Data Models
+
+These are the basic data models we expect to use in the frontend. Their properties can be adjusted to match the backend.
+
+```typescript
+interface Book {
+  id: number;
+  title: string;
+  author: string;
+  genre: Genre;
+}
+
+interface Genre {
+  id: number;
+  name: string;
+}
+
+interface Review {
+  id: number;
+  book: Book;
+  reviewText: string;
+  rating: number;
+  isRecommended: boolean;
+  datePosted: string;
+}
+
+interface Comment {
+  id: number;
+  reviewId: number;
+  commentText: string;
+  datePosted: string;
+}
 ```
-import { Routes } from '@angular/router';
 
-export const routes: Routes = [
-  {
-    path: 'dashboard',
-    loadComponent: () =>
-      import('./dashboard/dashboard.component').then(
-        m => m.DashboardComponent
-      )
-  },
+## 6. Folder Structure
 
-  {
-    path: 'review',
-    children: [
-      {
-        path: '',
-        redirectTo: 'list',
-        pathMatch: 'full'
-      },
-      {
-        path: 'list',
-        loadComponent: () =>
-            import('./review-list/review-list.component').then(
-            m => m.ReviewListComponent
-        )
-    }
-    ]
-},
-
-  // Default redirect
-  {
-    path: '',
-    redirectTo: '/dashboard',
-    pathMatch: 'full'
-  },
-
-  // Wildcard route - must be last
-  {
-    path: '**',
-    redirectTo: '/dashboard'
-  }
-]
+```text
+src/app/
+├── shared/
+│   └── components/
+│       ├── header/
+│       ├── book-card/
+│       ├── review-card/
+│       └── rating/
+│
+├── features/
+│   ├── dashboard/
+│   │   └── components/
+│   ├── reviews/
+│   │   └── components/
+│   └── comments/
+│       └── components/
+│           ├── comment-thread/
+│           ├── comment-card/
+│           └── comment-form/
+│
+├── app.routes.ts
+└── app.ts
 ```
 
-<img width="1728" height="1084" alt="Screenshot 2026-11-12 at 12 41 01 PM" src="https://github.com/user-attachments/assets/acbc23cc-b80d-44f5-a585-4679a4da886c" />
+## 7. Implementation Plan
 
-
+1. Create the components using Angular CLI.
+2. Add placeholder HTML to the components.
+3. Configure the Angular routes.
+4. Test the routes in the browser.
+5. Continue developing each feature based on the assigned team responsibilities.

@@ -13,14 +13,13 @@
  */
 
 import { Routes } from '@angular/router';
+import { Dashboard } from './features/dashboard/dashboard';
 
 export const routes: Routes = [
+    { path: '', component: Dashboard },
   {
     path: 'dashboard',
-    loadComponent: () =>
-      import('./dashboard/dashboard.component').then(
-        m => m.DashboardComponent
-      )
+    component: Dashboard
   },
 
   {
