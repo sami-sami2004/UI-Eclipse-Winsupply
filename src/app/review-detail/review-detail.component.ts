@@ -174,7 +174,8 @@ export class ReviewDetailComponent {
       next: () => {
         this.router.navigate(['/review/list']);
       },
-      error: () => {
+      error: (err) => {
+        console.error('Failed to delete review:', err);
         this.error.set('Failed to delete review');
       }
     });

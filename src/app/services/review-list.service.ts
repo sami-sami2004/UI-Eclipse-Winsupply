@@ -13,6 +13,7 @@ export interface Review {
   reviewId: number;
   bookId: number;
   bookTitle?: string;
+  genreName?: string;
   rating: number;
   reviewText: string;
   isRecommended: boolean;

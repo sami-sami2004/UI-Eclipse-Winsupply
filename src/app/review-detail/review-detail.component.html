@@ -40,7 +40,7 @@
       <button
         class="btn btn-danger"
         type="button"
-        (click)="onDelete()">
+        (click)="onDelete()"
         [disabled]="isLoading() || !review()"> <!-- If the review is loading you cant delete it -->
         Delete Review
       </button>

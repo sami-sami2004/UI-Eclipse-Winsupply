@@ -52,7 +52,7 @@
     </div>
 
     <div class="card-body"
-         [class.collapsed]="filtersCollapsed()">
+        [class.collapsed]="filtersCollapsed()">
 
       <!-- Search Controls -->
       <div class="search-section">
@@ -86,7 +86,7 @@
           <!-- Recommendation Filter -->
           <div class="filter-group">
             <label for="recommendation-filter"
-                   class="filter-label">
+                  class="filter-label">
               Recommendation
             </label>
 
@@ -106,7 +106,7 @@
           <!-- Rating Filter -->
           <div class="filter-group">
             <label for="rating-filter"
-                   class="filter-label">
+                  class="filter-label">
               Rating
             </label>
 
@@ -126,7 +126,7 @@
           <!-- Sort -->
           <div class="filter-group">
             <label for="sort-control"
-                   class="filter-label">
+                  class="filter-label">
               Sort By
             </label>
 
@@ -156,24 +156,12 @@
     </div>
   </div>
 
-  <!-- 
-  <Loading State >
+  <!-- Loading State -->
   @if (isLoading()) {
     <div class="loading-container">
-      <app-loading-spinner
-        size="lg"
-        message="Loading reviews...">
-      </app-loading-spinner>
+      <p>Loading reviews...</p>
     </div>
-  } 
-  -->
-
-  <!-- Loading State -->
-@if (isLoading()) {
-  <div class="loading-container">
-    <p>Loading reviews...</p>
-  </div>
-}
+  }
 
   <!-- Load Error -->
   @if (!isLoading() && errorMessage()) {
@@ -277,9 +265,9 @@
 
                     <!-- Book -->
                     <div class="detail-row">
-                      <span class="detail-label">Book:</span>
+                      <span class="detail-label">Genre:</span>
                       <span class="detail-value">
-                        Book #{{ review.bookId }}
+                        {{ review.genreName || 'Unknown' }}
                       </span>
                     </div>
 

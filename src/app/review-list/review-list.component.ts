@@ -12,8 +12,10 @@ import {
   signal,
   inject,
   DestroyRef,
-  effect
+  effect,
+  untracked
 } from '@angular/core';
+import { ApiService } from '../services/api.service';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -27,7 +29,9 @@ import {
   switchMap,
   catchError,
   of,
-  tap
+  tap,
+  forkJoin,
+  map
 } from 'rxjs';
 
 import {
@@ -35,7 +39,14 @@ import {
   Review
 } from '../services/review-list.service';
 
-/** import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/loading-spinner.component'; */
+interface Book {
+  title: string;
+  genreId: number;
+}
+
+interface Genre {
+  genreName: string;
+}
 
 /**
  * Review list. Route: /review/list.
@@ -59,6 +70,7 @@ import {
 export class ReviewListComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly reviewService = inject(ReviewService);
+  private readonly apiService = inject(ApiService);
 
   private readonly filteredAll = signal<Review[]>([]);
   readonly filteredReviews = signal<Review[]>([]);
@@ -80,6 +92,17 @@ export class ReviewListComponent implements OnInit {
         this.errorMessage.set(null);
 
         return this.reviewService.reloadReviews().pipe(
+          switchMap(reviews => {
+            if (reviews.length === 0) {
+              return of([] as Review[]);
+            }
+
+            return forkJoin(
+              reviews.map(review =>
+                this.loadBookDetails(review)
+              )
+            );
+          }),
           catchError(error => {
             console.error('Failed to load reviews:', error);
 
@@ -155,7 +178,10 @@ export class ReviewListComponent implements OnInit {
   constructor() {
     effect(() => {
       this.reviews();
-      this.applyFilters(true);
+      
+      untracked(() => {
+        this.applyFilters(true);
+      });
     });
   }
   
@@ -199,6 +225,36 @@ export class ReviewListComponent implements OnInit {
    */
   private loadReviews(): void {
     this.refresh$.next();
+  }
+
+  /**
+   * Loads book details for each review, including title and genre.
+   */
+  private loadBookDetails(review: Review){
+    return this.apiService.get<Book>(
+      `book/${review.bookId}`
+    ).pipe(
+      switchMap(book =>
+        this.apiService.get<Genre>(
+          `genres/${book.data.genreId}`
+        ).pipe(
+          map(genre => ({
+            ...review,
+            bookTitle: book.data.title,
+            genreName: genre.data.genreName
+          })),
+          catchError(() => of({
+            ...review,
+            bookTitle: book.data.title,
+            genreName: 'Unknown'
+          }))
+        )
+      ),
+      catchError(() => of({
+        ...review,
+        genreName: 'Unknown'
+      }))
+    );
   }
 
   /**
