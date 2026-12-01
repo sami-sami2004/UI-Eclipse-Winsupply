@@ -168,6 +168,11 @@
 
         </section>
 
+        <section class="comments-section">
+          <h2 class="section-title">Comments</h2>
+          <app-comment-thread [reviewId]="currentReview.reviewId"></app-comment-thread>
+        </section>
+
       </section>
 
       <!-- Create Review Button -->
@@ -181,7 +186,6 @@
 
       </footer>
 
-      <app-comment-thread [reviewId]="currentReview.reviewId"></app-comment-thread>
 
     }
   }

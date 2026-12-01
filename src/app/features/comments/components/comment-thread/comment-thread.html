@@ -1,19 +1,19 @@
 <section class="comment-thread">
-  <h2>Comments</h2>
+  <div class="comment-list">
+    @for (comment of allComments(); track comment.commentId) {
+      <app-comment-card [comment]="comment" [number]="$index + 1" />
+    } @empty {
+      <p class="empty">No comments yet. Be the first to share your thoughts.</p>
+    }
+  </div>
 
   <form class="comment-form" (submit)="$event.preventDefault(); addComment()">
     <input
-    type="text"
-    placeholder="Add a comment..."
-    [value]="newCommentText()"
-    (input)="onInput($event)"/>
-    <button type="submit">Submit</button>
+      type="text"
+      placeholder="Add a comment..."
+      aria-label="Add a comment"
+      [value]="newCommentText()"
+      (input)="onInput($event)" />
+    <button type="submit" [disabled]="!newCommentText().trim()">Post</button>
   </form>
-
-  @for (comment of allComments(); track comment.commentId) {
-    <app-comment-card [comment]="comment" [number]="$index + 1"></app-comment-card>
-  } @empty {
-    <p>No comments yet.</p>
-  }
 </section>
-

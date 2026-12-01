@@ -1,26 +1,37 @@
+$kiwi-brown: #905D2C;
+$dark-brown: #5D3107;
+$rich-mahogany: #270001;
+$off-white: #FFFBF9;
+
 .comment-card {
-  background: var(--off-white);
-  border: 1px solid var(--light-sage);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
-  margin-bottom: 0.75rem;
+  background: $off-white;
+  border-radius: 6px;
+  padding: 16px 20px;
+}
 
-  h3 {
-    margin: 0 0 0.25rem;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 17px;
-    color: var(--dark-brown);
-  }
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
 
-  .comment-text {
-    margin: 0 0 0.5rem;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--kiwi-brown);
-  }
+.comment-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: $kiwi-brown;
+}
 
-  small {
-    color: var(--kiwi-brown);
-  }
+.comment-date {
+  font-size: 13px;
+  color: $dark-brown;
+}
+
+.comment-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: $rich-mahogany;
+  overflow-wrap: anywhere;
 }
