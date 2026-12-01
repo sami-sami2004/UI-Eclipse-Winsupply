@@ -1,13 +1,15 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 import { catchError, forkJoin, map, of } from 'rxjs';
 import { ReviewDetailCard } from './components/review-detail-card/review-detail-card';
 import { Review, ReviewService } from '../../services/review';
 import { BooksService } from '../../services/book';
 import { GenresService } from '../../services/genres';
+import { ReviewCreateComponent } from '../../review-create/review-create.component';
 
 @Component({
-  imports: [ReviewDetailCard],
+  imports: [ReviewDetailCard, ReviewCreateComponent],
   selector: 'app-dashboard',
   styleUrl: './dashboard.scss',
   templateUrl: './dashboard.html',
@@ -16,6 +18,8 @@ export class Dashboard {
   private readonly reviewService = inject(ReviewService);
   private readonly bookService = inject(BooksService);
   private readonly genresService = inject(GenresService);
+  private readonly router = inject(Router);
+
 
   readonly searchText = signal('');
 
@@ -62,4 +66,8 @@ export class Dashboard {
   onSearchInput(event: Event): void {
     this.searchText.set((event.target as HTMLInputElement).value);
   }
+
+  onCreateReview(): void {
+  this.router.navigate(['/review/create']);
+}
 }
