@@ -1,20 +1,46 @@
+// =============================================================================
+// Bookish Brand Colors
+// =============================================================================
 
-// Modern Review Form - Mobile First Design
+$dusty-olive: #898257;
+$sage: #A39C74;
+$sand: #D3B39E;
+$kiwi-brown: #905D2C;
+$dark-brown: #5D3107;
+$rich-mahogany: #270001;
+$light-champagne: #F9E5CE;
+$light-sage: #D7DDCC;
+$pale-sage: #F6F4E8;
+$off-white: #FFFBF9;
+
+// =============================================================================
+// Review Form
+// =============================================================================
+
 .review-form {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  background: $pale-sage;
+  color: $rich-mahogany;
+  font-family: 'Inter', sans-serif;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
+// =============================================================================
+// Form Header
+// =============================================================================
+
 .form-header {
-  background: white;
-  border-bottom: 1px solid #e2e8f0;
+  background: $off-white;
+  border-bottom: 1px solid $sage;
   padding: 1rem 0;
   position: sticky;
   top: 0;
   z-index: 10;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba($rich-mahogany, 0.08);
 }
 
 .header-content {
@@ -29,28 +55,28 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   font-size: 0.875rem;
-  color: #64748b;
+  color: $dark-brown;
 }
 
 .breadcrumb-link {
-  color: #3b82f6;
+  color: $dark-brown;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease;
 
   &:hover {
-    color: #1d4ed8;
+    color: $kiwi-brown;
     text-decoration: underline;
   }
 }
 
 .breadcrumb-separator {
-  color: #94a3b8;
+  color: $kiwi-brown;
   font-weight: 600;
 }
 
 .breadcrumb-current {
-  color: #1e293b;
+  color: $rich-mahogany;
   font-weight: 600;
 }
 
@@ -59,9 +85,10 @@
 }
 
 .form-title {
+  font-family: 'Figtree', sans-serif;
   font-size: 1.875rem;
   font-weight: 700;
-  color: #1e293b;
+  color: $rich-mahogany;
   margin: 0 0 0.5rem 0;
   display: flex;
   align-items: center;
@@ -71,14 +98,19 @@
 
 .title-icon {
   font-size: 1.5rem;
+  color: $dark-brown;
 }
 
 .form-description {
-  color: #64748b;
+  color: $dark-brown;
   font-size: 1rem;
   margin: 0;
   line-height: 1.5;
 }
+
+// =============================================================================
+// Form Container
+// =============================================================================
 
 .form-container {
   max-width: 1200px;
@@ -86,27 +118,22 @@
   padding: 2rem 1rem;
 }
 
-.review-form {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
 .form-section {
-  background: white;
+  background: $light-sage;
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba($rich-mahogany, 0.08);
   overflow: hidden;
-  border: 1px solid #e2e8f0;
+  border: 1px solid $sage;
 }
 
 .section-header {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: $dusty-olive;
   padding: 1.25rem 1.5rem;
-  color: white;
+  color: $rich-mahogany;
 }
 
 .section-title {
+  font-family: 'Figtree', sans-serif;
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0;
@@ -119,6 +146,9 @@
   font-size: 1.125rem;
 }
 
+// =============================================================================
+// Form Grid
+// =============================================================================
 
 .form-grid {
   padding: 1.5rem;
@@ -141,16 +171,20 @@
 
 .field-label {
   font-weight: 600;
-  color: #374151;
+  color: $rich-mahogany;
   font-size: 0.875rem;
   margin-bottom: 0.25rem;
 
   &.required::after {
     content: " *";
-    color: #ef4444;
+    color: $kiwi-brown;
     font-weight: 700;
   }
 }
+
+// =============================================================================
+// Input Fields
+// =============================================================================
 
 .field-input,
 .field-textarea,
@@ -160,33 +194,34 @@
   min-width: 0;
 
   padding: 0.75rem 1rem;
-  border: 2px solid #d1d5db;
+  border: 2px solid $sage;
   border-radius: 8px;
+  font-family: 'Inter', sans-serif;
   font-size: 1rem;
   line-height: 1.5;
-  color: #374151;
-  background: white;
+  color: $rich-mahogany;
+  background: $off-white;
   transition: all 0.2s ease;
 
   &:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: $dusty-olive;
+    box-shadow: 0 0 0 3px rgba($dusty-olive, 0.15);
   }
 
   &:disabled {
-    background: #f9fafb;
-    color: #9ca3af;
+    background: $pale-sage;
+    color: $dusty-olive;
     cursor: not-allowed;
   }
 
   &.invalid {
-    border-color: #ef4444;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    border-color: #a94442;
+    box-shadow: 0 0 0 3px rgba(169, 68, 66, 0.1);
   }
 
   &::placeholder {
-    color: #9ca3af;
+    color: #796f60;
   }
 }
 
@@ -203,8 +238,9 @@
   -webkit-appearance: none;
   -moz-appearance: none;
 
-  // Keep custom dropdown arrow
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  // Custom brown dropdown arrow
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%235D3107' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+
   background-position: right 0.75rem center;
   background-repeat: no-repeat;
   background-size: 1.5em 1.5em;
@@ -212,20 +248,28 @@
 }
 
 .field-error {
-  color: #ef4444;
+  color: #a94442;
   font-size: 0.875rem;
   font-weight: 500;
   margin-top: 0.25rem;
 }
+
+// =============================================================================
+// Form Actions
+// =============================================================================
 
 .form-actions {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   padding: 2rem 0;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid $sage;
   margin-top: 1rem;
 }
+
+// =============================================================================
+// Buttons
+// =============================================================================
 
 .btn {
   display: inline-flex;
@@ -233,7 +277,8 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  border-radius: 8px;
+  border-radius: 30px;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 1rem;
   line-height: 1.5;
@@ -253,15 +298,17 @@
   }
 }
 
+// Create Review Button
 .btn-primary {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  color: white;
-  border-color: #3b82f6;
+  background: $dusty-olive;
+  color: $rich-mahogany;
+  border-color: $dusty-olive;
 
   &:hover:not(:disabled) {
-    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    background: $sage;
+    border-color: $sage;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 4px 12px rgba($dusty-olive, 0.3);
   }
 
   &:active:not(:disabled) {
@@ -269,29 +316,36 @@
   }
 }
 
+// Cancel Button
 .btn-secondary {
-  background: #6b7280;
-  color: white;
-  border-color: #6b7280;
+  background: $light-sage;
+  color: $dark-brown;
+  border-color: $sage;
 
   &:hover:not(:disabled) {
-    background: #4b5563;
+    background: $sage;
+    color: $rich-mahogany;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+    box-shadow: 0 4px 12px rgba($dusty-olive, 0.2);
   }
 }
 
+// Reset Button
 .btn-outline {
-  background: white;
-  color: #6b7280;
-  border-color: #d1d5db;
+  background: transparent;
+  color: $dark-brown;
+  border-color: $sage;
 
   &:hover:not(:disabled) {
-    background: #f9fafb;
-    border-color: #9ca3af;
-    color: #374151;
+    background: $light-sage;
+    border-color: $dusty-olive;
+    color: $rich-mahogany;
   }
 }
+
+// =============================================================================
+// Alerts
+// =============================================================================
 
 .alert {
   display: flex;
@@ -304,20 +358,24 @@
 }
 
 .alert-error {
-  background: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
+  background: $light-champagne;
+  color: #a94442;
+  border: 1px solid $sand;
 }
 
 .alert-success {
-  background: #f0fdf4;
-  color: #16a34a;
-  border: 1px solid #bbf7d0;
+  background: $light-sage;
+  color: $rich-mahogany;
+  border: 1px solid $dusty-olive;
 }
 
 .alert-icon {
   font-size: 1.25rem;
 }
+
+// =============================================================================
+// Responsive Design
+// =============================================================================
 
 @media (min-width: 640px) {
   .form-header {
@@ -384,17 +442,30 @@
   }
 }
 
+// =============================================================================
+// Accessibility
+// =============================================================================
+
 .field-input:focus,
 .field-textarea:focus,
 .field-select:focus {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid $dusty-olive;
   outline-offset: 2px;
 }
 
 .btn:focus {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid $dark-brown;
   outline-offset: 2px;
 }
+
+.breadcrumb-link:focus-visible {
+  outline: 2px solid $dark-brown;
+  outline-offset: 2px;
+}
+
+// =============================================================================
+// Loading Animation
+// =============================================================================
 
 .btn[disabled] {
   position: relative;
@@ -410,7 +481,7 @@
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(255, 255, 255, 0.2),
+      rgba($off-white, 0.2),
       transparent
     );
     animation: loading 1.5s infinite;
@@ -426,6 +497,23 @@
     left: 100%;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .field-input,
+  .field-textarea,
+  .field-select {
+    transition: none;
+  }
+
+  .btn[disabled]::after {
+    animation: none;
+  }
+}
+
+// =============================================================================
+// Print Styles
+// =============================================================================
 
 @media print {
   .form-header,
