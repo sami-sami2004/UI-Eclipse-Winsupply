@@ -20,7 +20,7 @@ import { ReviewService } from '../services/review-list.service';
 
 interface Review {
   reviewId: number;
-  bookId: number;
+  genre: string;
   rating: number;
   reviewText: string;
   isRecommended: boolean;
