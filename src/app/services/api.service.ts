@@ -10,6 +10,12 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
+export interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+  timestamp: Date;
+}
+
 /** Normalized wrapper around a successful HTTP response body. */
 export interface ApiResponse<T> {
   success: boolean;

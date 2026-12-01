@@ -1,0 +1,29 @@
+<div class="main">
+
+<div class="review-card">
+
+    <div class="card-header">
+        <span class="genre-tag">{{ review().genre }}</span>
+
+        @if (review().isRecommended) {
+            <span class="recommendation recommended">Recommended</span>
+        } @else {
+            <span class="recommendation not-recommended">Not Recommended</span>
+        }
+    </div>
+
+    <h3>{{ review().bookTitle }}</h3>
+
+    <p class="review-text">
+        "{{ review().reviewText }}"
+    </p>
+
+    <div class="card-footer">
+        <span class="rating">
+            ★ {{ review().rating }}/5
+        </span>
+    </div>
+
+</div>
+
+</div>
