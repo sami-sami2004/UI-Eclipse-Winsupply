@@ -12,7 +12,7 @@ import {
   input,
   signal
 } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { ApiService } from '../services/api.service';
 import { Router, RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
@@ -20,7 +20,7 @@ import { ReviewService } from '../services/review-list.service';
 
 interface Review {
   reviewId: number;
-  genre: string;
+  bookId: number;
   rating: number;
   reviewText: string;
   isRecommended: boolean;
@@ -29,6 +29,11 @@ interface Review {
 
 interface Book {
   title: string;
+  genreId: number;
+}
+
+interface Genre {
+  genreName: string;
 }
 
 const NUMERIC_ID = /^\d+$/;
@@ -44,11 +49,12 @@ export class ReviewDetailComponent {
   id = input.required<string>();
 
   private readonly reviewService = inject(ReviewService);
-  private readonly http = inject(HttpClient);
+  private readonly apiService = inject(ApiService);
   private readonly router = inject(Router);
 
   review = signal<Review | null>(null);
   bookTitle = signal<string>('Loading book...');
+  bookGenre = signal<string>('Loading genre...');
   isLoading = signal(false);
   error = signal<string | null>(null);
 
@@ -91,6 +97,7 @@ export class ReviewDetailComponent {
     this.error.set(null);
     this.review.set(null);
     this.bookTitle.set('Loading book...');
+    this.bookGenre.set('Loading genre...');
 
     try {
       const review = await firstValueFrom(
@@ -103,7 +110,7 @@ export class ReviewDetailComponent {
 
       this.review.set(review);
 
-      await this.loadBookTitle(review.bookId, seq);
+      await this.loadBookDetails(review.bookId, seq);
 
     } catch {
       if (seq !== this.requestSeq || this.id() !== id) {
@@ -120,32 +127,57 @@ export class ReviewDetailComponent {
     }
   }
 
-  /** Loads the title of the book associated with the review. */
-  private async loadBookTitle(
+  /** Loads the title and genre of the book associated with the review. */
+  private async loadBookDetails(
     bookId: number,
     seq: number
   ): Promise<void> {
     try {
       const book = await firstValueFrom(
-        this.http.get<Book>(
-          `http://localhost:8080/bookish/book/${bookId}`
+        this.apiService.get<Book>(
+          `book/${bookId}`
+        )
+      );
+
+      const genre = await firstValueFrom(
+        this.apiService.get<Genre>(
+          `genres/${book.data.genreId}`
         )
       );
 
       if (seq === this.requestSeq) {
-        this.bookTitle.set(book.title);
+        this.bookTitle.set(book.data.title);
+        this.bookGenre.set(genre.data.genreName);
       }
 
     } catch {
       if (seq === this.requestSeq) {
         this.bookTitle.set(`Book #${bookId}`);
+        this.bookGenre.set('Unknown genre');
       }
     }
   }
 
-  /** Returns to the Review List. */
-  onBack(): void {
-    this.router.navigate(['/review/list']);
+  /** Deletes the current review. */
+  onDelete(): void {
+    const currentReview = this.review();
+
+    if (!currentReview) {
+      return;
+    }
+
+    if (!confirm('Are you sure you want to delete this review?')) {
+      return;
+    }
+
+    this.reviewService.deleteReview(currentReview.reviewId).subscribe({
+      next: () => {
+        this.router.navigate(['/review/list']);
+      },
+      error: () => {
+        this.error.set('Failed to delete review');
+      }
+    });
   }
 
   /** Formats the date the review was posted. */

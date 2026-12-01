@@ -35,6 +35,15 @@
         (click)="onBack()">
         ← Back to List
       </button>
+
+      <!-- Delete Review -->
+      <button
+        class="btn btn-danger"
+        type="button"
+        (click)="onDelete()">
+        [disabled]="isLoading() || !review()"> <!-- If the review is loading you cant delete it -->
+        Delete Review
+      </button>
     </div>
   </header>
 
@@ -105,11 +114,11 @@
                 </dd>
               </div>
 
-              <!-- Edited to be genre -->
+              <!-- genre -->
               <div class="detail-item">
                 <dt class="detail-label">Genre</dt>
                 <dd class="detail-value">
-                  {{ currentReview.genre }}
+                  {{ bookGenre() }}
                 </dd>
               </div>
 
