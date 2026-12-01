@@ -180,6 +180,11 @@ export class ReviewDetailComponent {
     });
   }
 
+  /** Returns to the Review List. */
+  onBack(): void {
+    this.router.navigate(['/review/list']);
+  }
+
   /** Formats the date the review was posted. */
   private formatDateValue(
     date: Date | string | null | undefined
