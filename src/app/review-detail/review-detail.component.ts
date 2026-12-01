@@ -17,6 +17,7 @@ import { Router, RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { ReviewService } from '../services/review-list.service';
+import { CommentThread } from '../features/comments/components/comment-thread/comment-thread'; // ← added
 
 interface Review {
   reviewId: number;
@@ -41,7 +42,7 @@ const NUMERIC_ID = /^\d+$/;
 @Component({
   selector: 'app-review-detail',
   standalone: true,
-  imports: [RouterModule],
+  imports: [RouterModule, CommentThread],
   templateUrl: './review-detail.component.html',
   styleUrl: './review-detail.component.scss'
 })

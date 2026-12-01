@@ -6,5 +6,6 @@
  */
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8080/bookish'
+  apiUrl: 'http://localhost:8080/bookish',
+  commentsApiUrl: 'https://jsonplaceholder.typicode.com/comments'
 };
