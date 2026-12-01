@@ -7,9 +7,10 @@ import { Review, ReviewService } from '../../services/review';
 import { BooksService } from '../../services/book';
 import { GenresService } from '../../services/genres';
 import { ReviewCreateComponent } from '../../review-create/review-create.component';
+import { ReviewListComponent } from '../../review-list/review-list.component'
 
 @Component({
-  imports: [ReviewDetailCard, ReviewCreateComponent],
+  imports: [ReviewDetailCard, ReviewCreateComponent, ReviewListComponent],
   selector: 'app-dashboard',
   styleUrl: './dashboard.scss',
   templateUrl: './dashboard.html',
@@ -69,5 +70,9 @@ export class Dashboard {
 
   onCreateReview(): void {
   this.router.navigate(['/review/create']);
+}
+
+onViewAll(): void {
+  this.router.navigate(['/review/list']);
 }
 }
