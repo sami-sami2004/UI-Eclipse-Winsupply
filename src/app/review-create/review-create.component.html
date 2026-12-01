@@ -1,0 +1,229 @@
+
+<!-- Create Review Form -->
+<div class="review-form">
+  <div class="form-header">
+    <div class="header-content">
+      <div class="breadcrumb-nav">
+        <a routerLink="/dashboard" class="breadcrumb-link">Dashboard</a>
+        <span class="breadcrumb-separator">›</span>
+        <a routerLink="/review/list" class="breadcrumb-link">Reviews</a>
+        <span class="breadcrumb-separator">›</span>
+        <span class="breadcrumb-current">Create New</span>
+      </div>
+
+      <div class="header-main">
+        <h1 class="form-title">
+          <span class="title-icon">➕</span>
+          Create Review
+        </h1>
+        <p class="form-description">
+          Share your thoughts about a book. All fields are required.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <form
+      [formGroup]="reviewForm"
+      (ngSubmit)="onSubmit()"
+      class="review-form">
+
+      <div class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">📖</span>
+            Book Details
+          </h2>
+        </div>
+
+        <div class="form-grid">
+
+          <!-- Book Title -->
+          <div class="form-field">
+            <label for="title" class="field-label required">
+              Book Title
+            </label>
+            <input
+              id="title"
+              type="text"
+              class="field-input"
+              formControlName="title"
+              [class.invalid]="fieldState().title.invalid"
+              placeholder="Enter the book title">
+            @if (fieldState().title.invalid) {
+              <div class="field-error">
+                {{ fieldState().title.message }}
+              </div>
+            }
+          </div>
+
+          <!-- Author -->
+          <div class="form-field">
+            <label for="author" class="field-label required">
+              Author
+            </label>
+            <input
+              id="author"
+              type="text"
+              class="field-input"
+              formControlName="author"
+              [class.invalid]="fieldState().author.invalid"
+              placeholder="Enter the author's name">
+            @if (fieldState().author.invalid) {
+              <div class="field-error">
+                {{ fieldState().author.message }}
+              </div>
+            }
+          </div>
+
+          <!-- Page Count -->
+          <div class="form-field">
+            <label for="pageCount" class="field-label required">
+              Page Count
+            </label>
+            <input
+              id="pageCount"
+              type="number"
+              min="1"
+              max="32767"
+              class="field-input"
+              formControlName="pageCount"
+              [class.invalid]="fieldState().pageCount.invalid"
+              placeholder="Enter number of pages">
+            @if (fieldState().pageCount.invalid) {
+              <div class="field-error">
+                {{ fieldState().pageCount.message }}
+              </div>
+            }
+          </div>
+
+          <!-- Genre -->
+          <div class="form-field">
+            <label for="genreId" class="field-label required">
+              Genre
+            </label>
+
+            <select
+              id="genreId"
+              class="field-select"
+              formControlName="genreId"
+              [class.invalid]="fieldState().genreId.invalid">
+
+              <option [ngValue]="null">Select a genre...</option>
+
+              @for (genre of genres(); track genre.genreId) {
+                <option [ngValue]="genre.genreId">
+                  {{ genre.genreName }}
+                </option>
+              }
+            </select>
+
+            @if (fieldState().genreId.invalid) {
+              <div class="field-error">
+                {{ fieldState().genreId.message }}
+              </div>
+            }
+          </div>
+
+          <!-- Rating -->
+          <div class="form-field">
+            <label for="rating" class="field-label required">
+              Rating
+            </label>
+            <select
+              id="rating"
+              class="field-select"
+              formControlName="rating"
+              [class.invalid]="fieldState().rating.invalid">
+              <option [ngValue]="0">Select rating...</option>
+              <option [ngValue]="1">1 Star</option>
+              <option [ngValue]="2">2 Stars</option>
+              <option [ngValue]="3">3 Stars</option>
+              <option [ngValue]="4">4 Stars</option>
+              <option [ngValue]="5">5 Stars</option>
+            </select>
+            @if (fieldState().rating.invalid) {
+              <div class="field-error">
+                {{ fieldState().rating.message }}
+              </div>
+            }
+          </div>
+
+          <!-- Recommended -->
+          <div class="form-field">
+            <label for="isRecommended" class="field-label required">
+              Would You Recommend This Book?
+            </label>
+            <select
+              id="isRecommended"
+              class="field-select"
+              formControlName="isRecommended"
+              [class.invalid]="fieldState().isRecommended.invalid">
+              <option [ngValue]="null">Select an option...</option>
+              <option [ngValue]="true">Yes</option>
+              <option [ngValue]="false">No</option>
+            </select>
+            @if (fieldState().isRecommended.invalid) {
+              <div class="field-error">
+                {{ fieldState().isRecommended.message }}
+              </div>
+            }
+          </div>
+
+          <!-- Review Text -->
+          <div class="form-field form-field-full">
+            <label for="reviewText" class="field-label required">
+              Review
+            </label>
+            <textarea
+              id="reviewText"
+              class="field-textarea"
+              formControlName="reviewText"
+              [class.invalid]="fieldState().reviewText.invalid"
+              rows="5"
+              placeholder="What did you think about this book?"></textarea>
+            @if (fieldState().reviewText.invalid) {
+              <div class="field-error">
+                {{ fieldState().reviewText.message }}
+              </div>
+            }
+          </div>
+
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="onCancel()">
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          (click)="onReset()">
+          Reset
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="isSubmitting()">
+          <span class="btn-icon">➕</span>
+          {{ isSubmitting() ? 'Creating...' : 'Create Review' }}
+        </button>
+      </div>
+
+      @if (errorMessage()) {
+        <div class="alert alert-error" role="alert">
+          <span class="alert-icon">⚠️</span>
+          {{ errorMessage() }}
+        </div>
+      }
+
+    </form>
+  </div>
+</div>
