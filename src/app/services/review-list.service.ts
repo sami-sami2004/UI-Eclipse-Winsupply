@@ -128,6 +128,11 @@ export class ReviewService {
     );
   }
 
+  /** DELETE /review */
+  deleteReview(reviewId: number): Observable<void> {
+    return this.apiService.delete<void>(`review/${reviewId}`);
+  }
+
   private upsertLocal(review: Review): void {
     this._reviews.update(reviews => {
       const index = reviews.findIndex(
