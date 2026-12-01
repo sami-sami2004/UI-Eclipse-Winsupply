@@ -13,11 +13,14 @@ export interface Review {
   reviewId: number;
   bookId: number;
   bookTitle?: string;
+  bookAuthor?: string;
   genreName?: string;
   rating: number;
   reviewText: string;
   isRecommended: boolean;
   datePosted: string;
+  commentPreview?: string;
+  commentCount?: number;
 }
 
 export interface ReviewCreateRequest {

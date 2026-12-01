@@ -41,11 +41,17 @@ import {
 
 interface Book {
   title: string;
+  author: string;
   genreId: number;
 }
 
 interface Genre {
   genreName: string;
+}
+
+interface Comment {
+  commentId: number;
+  commentText: string;
 }
 
 /**
@@ -79,7 +85,7 @@ export class ReviewListComponent implements OnInit {
   readonly errorMessage = signal<string | null>(null);
   readonly totalCount = signal(0);
   readonly currentPage = signal(1);
-  readonly pageSize = signal(10);
+  readonly pageSize = signal(6);
 
   // Triggers a new GET request when reviews are refreshed.
   private readonly refresh$ = new Subject<void>();
@@ -99,10 +105,15 @@ export class ReviewListComponent implements OnInit {
 
             return forkJoin(
               reviews.map(review =>
-                this.loadBookDetails(review)
+                this.loadBookDetails(review).pipe(
+                  switchMap(bookReview =>
+                    this.loadCommentPreview(bookReview)
+                  )
+                )
               )
             );
           }),
+
           catchError(error => {
             console.error('Failed to load reviews:', error);
 
@@ -119,7 +130,7 @@ export class ReviewListComponent implements OnInit {
     { initialValue: [] }
   );
 
-  readonly filtersCollapsed = signal(false);
+  readonly filtersOpen = signal(false);
 
   readonly searchControl = new FormControl('', {
     nonNullable: true
@@ -241,18 +252,46 @@ export class ReviewListComponent implements OnInit {
           map(genre => ({
             ...review,
             bookTitle: book.data.title,
+            bookAuthor: book.data.author,
             genreName: genre.data.genreName
           })),
           catchError(() => of({
             ...review,
             bookTitle: book.data.title,
+            bookAuthor: book.data.author,
             genreName: 'Unknown'
           }))
         )
       ),
       catchError(() => of({
         ...review,
+        bookTitle: `Book #${review.bookId}`,
+        bookAuthor: 'Unknown author',
         genreName: 'Unknown'
+      }))
+    );
+  }
+
+  /** Loads a short comment preview for each review. */
+  private loadCommentPreview(review: Review) {
+    return this.apiService.get<Comment[]>(
+      `comment/review/${review.reviewId}`
+    ).pipe(
+      map(response => {
+        const comments = Array.isArray(response.data)
+          ? response.data
+          : [];
+
+        return {
+          ...review,
+          commentPreview: comments[0]?.commentText ?? '',
+          commentCount: comments.length
+        };
+      }),
+      catchError(() => of({
+        ...review,
+        commentPreview: 'Comments unavailable',
+        commentCount: undefined
       }))
     );
   }
@@ -355,8 +394,14 @@ export class ReviewListComponent implements OnInit {
     return review.reviewId;
   }
 
-  toggleFiltersCollapse(): void {
-    this.filtersCollapsed.set(!this.filtersCollapsed());
+  /** Opens the filter popup. */
+  openFilters(): void {
+    this.filtersOpen.set(true);
+  }
+    
+  /** Closes the filter popup. */
+  closeFilters(): void {
+    this.filtersOpen.set(false);
   }
 
   private compareReviews(
