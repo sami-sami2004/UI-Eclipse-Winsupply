@@ -1,26 +1,35 @@
+// =============================================================================
+// Bookish Brand Colors
+// =============================================================================
 
-@use 'sass:color';
-@use '../../styles/variables' as *;
-@use '../../styles/mixins' as *;
+$dusty-olive: #898257;
+$sage: #A39C74;
+$sand: #D3B39E;
+$kiwi-brown: #905D2C;
+$dark-brown: #5D3107;
+$rich-mahogany: #270001;
+$light-champagne: #F9E5CE;
+$light-sage: #D7DDCC;
+$pale-sage: #F6F4E8;
+$off-white: #FFFBF9;
 
 // =============================================================================
 // Review Detail
 // =============================================================================
 
-.review-detail {
-  padding: $spacing-md;
-  background: linear-gradient(
-    135deg,
-    rgba($primary-color, 0.02) 0%,
-    rgba($success-color, 0.01) 100%
-  );
+:host {
+  display: block;
+  background: $pale-sage;
   min-height: 100vh;
+}
 
-  @include responsive-container($container-xl);
-
-  @include mobile-only {
-    padding: $spacing-sm;
-  }
+.review-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px;
+  color: $rich-mahogany;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
 }
 
 // =============================================================================
@@ -28,373 +37,418 @@
 // =============================================================================
 
 .navigation-header {
-  @include flex-between;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  margin-bottom: $spacing-lg;
-  padding: $spacing-md;
-  background: white;
-  border-radius: $border-radius-xl;
-  box-shadow: $shadow-sm;
-  border: 1px solid $border-light;
-
-  @include mobile-only {
-    flex-direction: column;
-    gap: $spacing-md;
-    align-items: stretch;
-  }
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid $sage;
 }
 
 .breadcrumb-nav {
-  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
 
-  .breadcrumb-list {
-    @include flex-row-center;
-    gap: $spacing-sm;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex-wrap: wrap;
-
-    @include mobile-only {
-      justify-content: center;
-    }
-  }
-
-  .breadcrumb-item {
-    @include flex-row-center;
-    gap: $spacing-xs;
-
-    &.breadcrumb-current {
-      color: $primary-color;
-      font-weight: $font-weight-semibold;
-    }
-  }
-
-  .breadcrumb-link {
-    @include flex-row-center;
-    gap: $spacing-xs;
-    color: $secondary-color;
+  a {
+    color: $dark-brown;
     text-decoration: none;
-    padding: $spacing-xs $spacing-sm;
-    border-radius: $border-radius-md;
-    transition: all $transition-fast;
 
     &:hover {
-      color: $primary-color;
-      background: rgba($primary-color, 0.1);
-    }
-
-    &:focus {
-      @include focus-ring($primary-color);
+      text-decoration: underline;
     }
   }
 
-  .breadcrumb-separator {
-    color: $border-medium;
-    font-weight: $font-weight-bold;
-    user-select: none;
+  span {
+    color: $kiwi-brown;
+  }
+
+  .breadcrumb-current {
+    color: $rich-mahogany;
+    font-weight: 600;
   }
 }
 
 .header-actions {
-  @include flex-row-center;
-  gap: $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
-  @include mobile-only {
-    justify-content: center;
+// =============================================================================
+// Main Review Card
+// =============================================================================
+
+.review-card {
+  background: $light-sage;
+  border: 1px solid $sage;
+  border-radius: 12px;
+  padding: 35px;
+  box-shadow: 0 4px 12px rgba($rich-mahogany, 0.08);
+}
+
+// =============================================================================
+// Book Information
+// =============================================================================
+
+.book-information {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.book-heading {
+  grid-row: span 2;
+}
+
+.book-title {
+  font-family: 'Figtree', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: $rich-mahogany;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.book-author {
+  color: $dark-brown;
+  font-size: 18px;
+  margin: 0;
+}
+
+// =============================================================================
+// Star Rating
+// =============================================================================
+
+.rating-section {
+  background: $off-white;
+  border-radius: 30px;
+  padding: 12px 20px;
+  text-align: center;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.star {
+  font-size: 26px;
+  color: $light-sage;
+
+  &.filled {
+    color: $kiwi-brown;
+  }
+}
+
+.rating-text {
+  display: block;
+  font-size: 13px;
+  color: $dark-brown;
+  margin-top: 5px;
+}
+
+// =============================================================================
+// Genre, Length, and Recommendation
+// =============================================================================
+
+.book-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: $off-white;
+  border-radius: 6px;
+  padding: 12px 18px;
+  text-align: center;
+  gap: 6px;
+}
+
+.info-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: $kiwi-brown;
+}
+
+.info-value {
+  font-size: 16px;
+  font-weight: 500;
+  color: $rich-mahogany;
+  overflow-wrap: anywhere;
+}
+
+.recommendation {
+  color: $rich-mahogany;
+
+  &.recommended {
+    color: $dark-brown;
+    font-weight: 700;
   }
 }
 
 // =============================================================================
-// Review Header
+// Section Titles
 // =============================================================================
 
-.review-header {
-  background: white;
-  border-radius: $border-radius-xl;
-  box-shadow: $shadow-md;
-  border: 1px solid $border-light;
-  margin-bottom: $spacing-lg;
-  overflow: hidden;
-  position: relative;
+.section-title {
+  font-family: 'Figtree', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: $rich-mahogany;
+  margin: 0 0 12px;
+}
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(
-      90deg,
-      $primary-color 0%,
-      $success-color 50%,
-      $warning-color 100%
-    );
+// =============================================================================
+// Main Review
+// =============================================================================
+
+.main-review {
+  margin-bottom: 30px;
+}
+
+.review-text {
+  background: $off-white;
+  border-radius: 6px;
+  padding: 22px;
+  min-height: 120px;
+  color: $rich-mahogany;
+  font-size: 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  color: $dark-brown;
+  font-size: 13px;
+}
+
+// =============================================================================
+// Comments
+// =============================================================================
+
+.comments-section {
+  margin-bottom: 25px;
+}
+
+.comments-container {
+  background: $off-white;
+  border-radius: 6px;
+  padding: 20px;
+  min-height: 100px;
+}
+
+// =============================================================================
+// Add Comment
+// =============================================================================
+
+.add-comment-section {
+  margin-bottom: 10px;
+}
+
+.add-comment-container {
+  background: $off-white;
+  border-radius: 6px;
+  padding: 20px;
+  min-height: 100px;
+}
+
+// =============================================================================
+// Buttons
+// =============================================================================
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  min-height: 44px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
+}
 
-  .header-content {
-    padding: $spacing-lg;
-    position: relative;
-    z-index: 1;
+.btn-primary {
+  background: $dusty-olive;
+  color: $rich-mahogany;
+
+  &:hover:not(:disabled) {
+    background: $sage;
   }
+}
 
-  .title-section {
-    text-align: center;
+.btn-secondary {
+  background: transparent;
+  color: $dark-brown;
+  border-color: $sage;
+
+  &:hover:not(:disabled) {
+    background: $light-sage;
   }
+}
 
-  .review-title {
-    font-size: clamp($font-size-xl, 4vw, $font-size-3xl);
-    font-weight: $font-weight-bold;
-    color: $dark-gray;
-    margin: 0 0 $spacing-md 0;
-    line-height: $line-height-tight;
-  }
+.btn-danger {
+  background: $rich-mahogany;
+  color: $off-white;
 
-  .review-meta {
-    @include flex-row-center;
-    justify-content: center;
-    gap: $spacing-lg;
-    flex-wrap: wrap;
-
-    @include mobile-only {
-      flex-direction: column;
-      gap: $spacing-sm;
-    }
-  }
-
-  .meta-item {
-    font-size: $font-size-sm;
-    font-weight: $font-weight-medium;
-    color: $primary-color;
-    background: rgba($primary-color, 0.1);
-    padding: $spacing-xs $spacing-sm;
-    border-radius: $border-radius-md;
-    border: 1px solid rgba($primary-color, 0.2);
+  &:hover:not(:disabled) {
+    background: $dark-brown;
   }
 }
 
 // =============================================================================
-// Loading & Error States
+// Create Review Footer
+// =============================================================================
+
+.review-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.create-button {
+  min-width: 180px;
+  font-size: 16px;
+}
+
+// =============================================================================
+// Loading and Error States
 // =============================================================================
 
 .loading-section,
 .error-section {
-  @include flex-center;
+  display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: $off-white;
+  border: 1px solid $sage;
+  border-radius: 10px;
+  padding: 30px;
   min-height: 200px;
-  padding: $spacing-xl;
   text-align: center;
-  background: white;
-  border-radius: $border-radius-xl;
-  box-shadow: $shadow-sm;
-  border: 1px solid $border-light;
-  margin-bottom: $spacing-lg;
+  gap: 15px;
 }
 
 .loading-section {
-  color: $secondary-color;
-  font-size: $font-size-base;
+  color: $dark-brown;
 }
 
 .error-section {
-  gap: $spacing-md;
+  background: $light-champagne;
+  border-color: $sand;
 
   h2 {
-    font-size: $font-size-xl;
-    font-weight: $font-weight-bold;
-    color: $error-color;
+    color: $rich-mahogany;
     margin: 0;
   }
 
   p {
-    color: $secondary-color;
-    font-size: $font-size-base;
+    color: $dark-brown;
     margin: 0;
   }
 }
 
 // =============================================================================
-// Review Content
+// Responsive Design
 // =============================================================================
 
-.review-content {
-  display: grid;
-  gap: $spacing-lg;
-  grid-template-columns: 1fr;
-}
+@media (max-width: 768px) {
+  .review-detail {
+    padding: 15px;
+  }
 
-.content-section {
-  background: white;
-  border-radius: $border-radius-xl;
-  box-shadow: $shadow-sm;
-  border: 1px solid $border-light;
-  overflow: hidden;
-  transition: all $transition-normal;
+  .review-card {
+    padding: 20px;
+  }
 
-  &:hover {
-    box-shadow: $shadow-md;
-    transform: translateY(-2px);
+  .navigation-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .breadcrumb-nav,
+  .header-actions {
+    justify-content: center;
+  }
+
+  .book-information {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .book-heading {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .book-title {
+    font-size: 32px;
+  }
+
+  .star {
+    font-size: 22px;
+  }
+
+  .review-text {
+    padding: 15px;
   }
 }
 
-.section-header {
-  background: linear-gradient(
-    135deg,
-    $primary-color 0%,
-    color.adjust($primary-color, $hue: 20deg) 100%
-  );
-  color: white;
-  padding: $spacing-md $spacing-lg;
-
-  .section-title {
-    @include flex-row-center;
-    gap: $spacing-sm;
-    font-size: $font-size-lg;
-    font-weight: $font-weight-bold;
-    margin: 0;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  }
-}
-
-.section-content {
-  padding: $spacing-lg;
-}
-
-// =============================================================================
-// Review Overview
-// =============================================================================
-
-.detail-group {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-md;
-  margin: 0;
-}
-
-.detail-item {
-  padding: $spacing-md;
-  background: linear-gradient(
-    135deg,
-    rgba($primary-color, 0.02) 0%,
-    white 100%
-  );
-  border-radius: $border-radius-lg;
-  border-left: 3px solid $primary-color;
-  transition: all $transition-normal;
-
-  &:hover {
-    background: rgba($primary-color, 0.05);
-    border-left-color: color.adjust(
-      $primary-color,
-      $lightness: -10%
-    );
+@media (max-width: 480px) {
+  .book-information {
+    grid-template-columns: 1fr;
   }
 
-  .detail-label {
-    font-weight: $font-weight-semibold;
-    color: $primary-color;
-    font-size: $font-size-xs;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: $spacing-xs;
-    display: block;
-  }
+  .header-actions {
+    flex-direction: column;
 
-  .detail-value {
-    color: $dark-gray;
-    font-size: $font-size-base;
-    line-height: $line-height-normal;
-    margin: 0;
-    overflow-wrap: anywhere;
-
-    &.description {
-      font-size: $font-size-sm;
-      line-height: $line-height-relaxed;
-      white-space: pre-wrap;
+    .btn {
+      width: 100%;
     }
   }
 }
 
 // =============================================================================
-// Button Styles
+// Accessibility
 // =============================================================================
 
-.btn {
-  @include button-base;
-  @include button-size('md');
-  @include touch-target;
-
-  &.btn-primary {
-    @include button-variant($primary-color);
-  }
-
-  &.btn-secondary {
-    @include button-outline($secondary-color);
-  }
-
-  &.btn-back {
-    @include flex-row-center;
-    gap: $spacing-sm;
-  }
-}
-
-// =============================================================================
-// Responsive Enhancements
-// =============================================================================
-
-@include mobile-only {
-  .review-detail {
-    padding: $spacing-sm;
-  }
-
-  .navigation-header {
-    padding: $spacing-sm;
-  }
-
-  .review-header .header-content {
-    padding: $spacing-md;
-  }
-
-  .section-content {
-    padding: $spacing-md;
-  }
-
-  .detail-item {
-    padding: $spacing-sm;
-  }
-}
-
-// =============================================================================
-// Accessibility Enhancements
-// =============================================================================
-
-.btn:focus,
-.breadcrumb-link:focus {
-  @include focus-ring;
+.btn:focus-visible,
+.breadcrumb-nav a:focus-visible {
+  outline: 2px solid $dark-brown;
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .content-section,
-  .detail-item {
+  .btn {
     transition: none;
-  }
-
-  .content-section:hover {
-    transform: none;
-  }
-}
-
-@media (prefers-contrast: high) {
-  .review-header::before {
-    background: $primary-color;
-  }
-
-  .section-header {
-    background: $primary-color;
-  }
-
-  .detail-item {
-    border-left-color: $primary-color;
   }
 }
