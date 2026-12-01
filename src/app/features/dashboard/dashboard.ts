@@ -55,6 +55,9 @@ export class Dashboard {
     }
     return reviews.filter(review => review.genre.toLowerCase().includes(search));
   });
+  readonly displayedReviews = computed(() =>
+  this.recentReviews().slice(0, 6)
+);
 
   onSearchInput(event: Event): void {
     this.searchText.set((event.target as HTMLInputElement).value);

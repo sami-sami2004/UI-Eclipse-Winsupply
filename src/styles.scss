@@ -1,1 +1,34 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --color-background: #FFFBF9;
+    --color-card: #F6F4E8;
+    --color-primary: #898257;
+    --color-secondary: #A39C74;
+    --color-border: #D7DDCC;
+    --color-heading: #270001;
+    --color-text: #5D3107;
+    --color-accent: #D3B39E;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Figtree', sans-serif;
+    color: var(--color-heading);
+}
+
+button, input {
+    font: inherit;
+}
