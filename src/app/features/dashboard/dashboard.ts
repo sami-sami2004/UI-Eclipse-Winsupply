@@ -6,11 +6,9 @@ import { ReviewDetailCard } from './components/review-detail-card/review-detail-
 import { Review, ReviewService } from '../../services/review';
 import { BooksService } from '../../services/book';
 import { GenresService } from '../../services/genres';
-import { ReviewCreateComponent } from '../../review-create/review-create.component';
-import { ReviewListComponent } from '../../review-list/review-list.component'
 
 @Component({
-  imports: [ReviewDetailCard, ReviewCreateComponent, ReviewListComponent],
+  imports: [ReviewDetailCard],
   selector: 'app-dashboard',
   styleUrl: './dashboard.scss',
   templateUrl: './dashboard.html',

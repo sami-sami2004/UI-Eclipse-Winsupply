@@ -24,7 +24,9 @@ export interface Review {
 }
 
 export interface ReviewCreateRequest {
-  bookId: number;
+  bookTitle: string;
+  genreId: number;
+  pageCount: number;
   rating: number;
   reviewText: string;
   isRecommended: boolean;
@@ -113,7 +115,6 @@ export class ReviewService {
   createReview(request: ReviewCreateRequest): Observable<Review> {
     const payload = {
       ...request,
-      bookId: Number(request.bookId),
       rating: Number(request.rating),
       reviewText: request.reviewText.trim()
     };

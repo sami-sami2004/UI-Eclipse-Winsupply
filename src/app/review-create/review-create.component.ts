@@ -232,43 +232,33 @@ export class ReviewCreateComponent implements OnInit {
     this.isSubmitting.set(true);
     this.errorMessage.set('');
 
-    const bookRequest: BookCreateRequest = {
-      title: raw.title.trim(),
-      author: raw.author.trim(),
-      genreId: Number(raw.genreId),
-      pageCount: Number(raw.pageCount)
-    };
+    const reviewRequest: ReviewCreateRequest = {
+    bookTitle: raw.title.trim(),
+    genreId: Number(raw.genreId),
+    pageCount: Number(raw.pageCount),
+    rating: raw.rating,
+    reviewText: raw.reviewText.trim(),
+    isRecommended: raw.isRecommended!
+};
 
-    this.http.post<Book>(
-      'http://localhost:8080/bookish/book',
-      bookRequest
-    )
-      .pipe(
-        switchMap(book => {
-          const reviewRequest: ReviewCreateRequest = {
-            bookId: book.bookId,
-            rating: raw.rating,
-            reviewText: raw.reviewText.trim(),
-            isRecommended: raw.isRecommended!
-          };
-
-          return this.reviewService.createReview(reviewRequest);
-        }),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe({
-        next: () => {
-          this.isSubmitting.set(false);
-          void this.router.navigate(['/review/list']);
-        },
-        error: error => {
-          console.error('Failed to create review:', error);
-          this.errorMessage.set(
-            'Failed to create book or review. Please try again.'
-          );
-          this.isSubmitting.set(false);
-        }
-      });
+    this.http.post(
+  'http://localhost:8080/bookish/review',
+  reviewRequest
+)
+.pipe(takeUntilDestroyed(this.destroyRef))
+.subscribe({
+  next: () => {
+    this.isSubmitting.set(false);
+    void this.router.navigate(['/review/list']);
+  },
+  error: error => {
+    console.error('Failed to create review:', error);
+    this.errorMessage.set(
+      'Failed to create review. Please try again.'
+    );
+    this.isSubmitting.set(false);
+  }
+});
   }
 
   onCancel(): void {
