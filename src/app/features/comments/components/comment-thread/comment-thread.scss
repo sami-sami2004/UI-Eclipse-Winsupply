@@ -89,6 +89,12 @@ $off-white: #FFFBF9;
   }
 }
 
+.post-error {
+  margin: 0;
+  color: $kiwi-brown;
+  font-size: 14px;
+}
+
 @media (max-width: 480px) {
   .comment-form {
     flex-direction: column;

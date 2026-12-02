@@ -1,5 +1,5 @@
 <section class="comment-thread">
-  <div class="comment-list">
+  <div class="comment-list" #commentList>
     @for (comment of allComments(); track comment.commentId) {
       <app-comment-card [comment]="comment" [number]="$index + 1" />
     } @empty {
@@ -14,6 +14,12 @@
       aria-label="Add a comment"
       [value]="newCommentText()"
       (input)="onInput($event)" />
-    <button type="submit" [disabled]="!newCommentText().trim()">Post</button>
+    <button type="submit" [disabled]="!newCommentText().trim() || isPosting()">
+      {{ isPosting() ? 'Posting...' : 'Post' }}
+    </button>
   </form>
+
+  @if (postError()) {
+    <p class="post-error" role="alert">{{ postError() }}</p>
+  }
 </section>
